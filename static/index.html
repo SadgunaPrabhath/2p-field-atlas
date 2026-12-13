@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>2P · Tirupati Water Atlas</title>
+  <link rel="icon" href="data:," /><style>
+    header .brand small {
+      color: #d8e4df;
+    }
+    input[hidden] {
+      display: none !important;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #162e30;
+      background: #fafaf6;
+      font:
+        15px/1.45 "Segoe UI",
+        Arial,
+        sans-serif;
+      --ink: #102f32;
+      --sea: #006f68;
+      --line: #d5dcd6;
+      --lime: #d4fa80;
+    }
+    button,
+    input,
+    select,
+    a {
+      font: inherit;
+    }
+    button,
+    a,
+    select {
+      cursor: pointer;
+      color: inherit;
+      text-decoration: none;
+    }
+    button,
+    select,
+    .btn {
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 9px 13px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.18s;
+    }
+    button:hover,
+    a.btn:hover {
+      background: #d7ebe3;
+      color: #063936;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    header,
+    nav,
+    .row,
+    .brand,
+    .bar,
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header {
+      justify-content: space-between;
+      padding: 0 3%;
+      background: var(--ink);
+      color: white;
+      height: 72px;
+    }
+    header button {
+      border: 0;
+      color: #c1d2cf;
+    }
+    header button.active {
+      color: var(--lime);
+      box-shadow: inset 0 -2px;
+      border-radius: 0;
+    }
+    nav button {
+      height: 72px;
+    }
+    .brand {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+    .brand small {
+      font:
+        500 14px Segoe UI,
+        Arial;
+      letter-spacing: 0;
+      border-left: 1px solid #ffffff44;
+      padding-left: 16px;
+    }
+    svg {
+      display: block;
+    }
+    .row,
+    .bar {
+      justify-content: space-between;
+    }
+    .bar {
+      padding: 18px 3%;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font: normal 34px/1.2 Georgia;
+      letter-spacing: -1.3px;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.4px;
+    }
+    small,
+    .small,
+    p {
+      font-size: 13px;
+      color: #516667;
+    }
+    label,
+    .mono {
+      font:
+        600 11px/1.6 Consolas,
+        monospace;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .mono,
+    label {
+      color: #456060;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 362px;
+      min-height: calc(100dvh - 150px);
+    }
+    aside {
+      padding: 6px 26px 25px;
+      max-height: calc(100dvh - 151px);
+      overflow: auto;
+    }
+    section {
+      padding: 19px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      gap: 12px;
+    }
+    section:last-child {
+      border: 0;
+    }
+    .seg {
+      display: flex;
+      background: #e9ede7;
+      border-radius: 7px;
+      padding: 4px;
+      gap: 2px;
+    }
+    .seg button {
+      flex: 1;
+      white-space: nowrap;
+      border: 0;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    .seg .active {
+      background: white;
+      color: var(--sea);
+      box-shadow: 0 1px 4px #15373525;
+    }
+    .primary {
+      background: var(--sea);
+      color: white;
+      text-align: center;
+      border: 0;
+    }
+    .stage {
+      position: relative;
+      background-color: #112d30;
+      background-image: radial-gradient(#ffffff22 1px, transparent 1px);
+      background-size: 18px 18px;
+      min-height: 500px;
+      overflow: hidden;
+      isolation: isolate;
+      color: white;
+    }
+    .stage canvas {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .float {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2;
+      left: 20px;
+      top: 18px;
+    }
+    .glass,
+    .zoom,
+    .legend {
+      background: #0d2629ed;
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: white;
+      font-size: 13px;
+    }
+    .zoom {
+      left: auto;
+      right: 18px;
+      flex-direction: column;
+      padding: 3px;
+      gap: 0;
+    }
+    .zoom button {
+      font-size: 20px;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 0;
+    }
+    .legend {
+      top: auto;
+      bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      display: inline-block;
+      background: #29e7eb;
+      border-radius: 2px;
+    }
+    .number {
+      font: normal 50px/1.1 Georgia;
+      letter-spacing: -2px;
+    }
+    .number small {
+      font: 20px Georgia;
+      letter-spacing: 0;
+    }
+    .delta {
+      background: #f6e5d7;
+      color: #89421b;
+      padding: 4px 8px;
+      font-weight: 600;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .track {
+      height: 7px;
+      background: #e3e9e3;
+      border-radius: 2px;
+      margin-top: 5px;
+    }
+    .track i {
+      display: block;
+      background: #077b74;
+      height: 100%;
+      transition: width 0.25s;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--sea);
+      cursor: pointer;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+    output {
+      font-family: Consolas, monospace;
+      color: var(--sea);
+      font-weight: bold;
+    }
+    .note {
+      background: #eef1e9;
+      padding: 13px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .accent {
+      color: var(--lime);
+    }
+    #wipe {
+      position: absolute;
+      left: 10%;
+      width: 80%;
+      bottom: 74px;
+      accent-color: var(--lime);
+    }
+    dialog {
+      border: 0;
+      border-radius: 10px;
+      padding: 28px;
+      max-width: min(510px, 93vw);
+      color: var(--ink);
+    }
+    dialog::backdrop {
+      background: #0a2228a8;
+    }
+    dialog p {
+      margin: 16px 0;
+      font-size: 15px;
+    }
+    footer {
+      font-size: 12px;
+      padding: 10px 3%;
+      color: #526462;
+    }
+    .list {
+      padding: 24px 3%;
+      max-width: 1080px;
+      margin: auto;
+    }
+    .list section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .grow {
+      flex: 1;
+      min-width: 180px;
+      overflow-wrap: anywhere;
+    }
+    #msg {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 6px;
+      z-index: 5;
+    }
+    #chart {
+      display: flex;
+      align-items: end;
+      gap: 3px;
+      height: 55px;
+    }
+    #chart button {
+      padding: 0;
+      background: var(--sea);
+      flex: 1;
+      min-height: 6px;
+      border-radius: 2px;
+    }
+    #chart .active {
+      background: #de7338;
+    }
+    #upload {
+      max-width: 100%;
+      font-size: 13px;
+    }
+    #upload::file-selector-button {
+      background: #e0ece6;
+      border: 0;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #eb944a;
+    }
+    @media (max-width: 850px) {
+      .brand small {
+        display: none;
+      }
+      main {
+        display: block;
+      }
+      .stage {
+        height: 66vw;
+        min-height: 385px;
+      }
+      aside {
+        max-height: none;
+        padding: 4px 5%;
+      }
+      header,
+      nav {
+        gap: 2px;
+      }
+      header,
+      nav button {
+        height: 59px;
+      }
+      header button {
+        font-size: 12px;
+        padding: 5px 7px;
+      }
+      .brand {
+        font-size: 21px;
+        gap: 4px;
+      }
+      .brand svg {
+        width: 26px;
+      }
+      .bar {
+        padding: 14px 4%;
+      }
+      h1 {
+        font-size: 28px;
+      }
+      .float {
+        left: 10px;
+        top: 10px;
+      }
+      .zoom {
+        left: auto;
+        right: 10px;
+      }
+      .legend {
+        top: auto;
+        bottom: 10px;
+      }
+      .bar .seg {
+        width: 100%;
+      }
+      .seg button {
+        padding: 8px 5px;
+      }
+      .glass,
+      .legend {
+        font-size: 12px;
+      }
+      .zoom button {
+        height: 34px;
+        width: 34px;
+      }
+    }
+  </style>
+  <header>
+    <div class="brand">
+      <svg
+        width="42"
+        height="38"
+        viewBox="0 0 44 38"
+        fill="none"
+        stroke="#d4fa80"
+        stroke-width="3"
+      >
+        <path
+          d="M2 18Q13 2 24 13T42 12M2 25Q13 9 24 20T42 19M2 32Q13 16 24 27T42 26"
+        /></svg
+      >2P <small>Aquatic Monitoring</small>
+    </div>
+    <nav>
+      <button onclick="go(3)">Species</button>
+      <button onclick="go(0)">Water atlas</button
+      ><button onclick="go(1)">Fish review</button
+      ><button onclick="go(2)" id="logTab">Field log</button>
+    </nav>
+    <button onclick="$('about').showModal()">Guide ↗</button>
+  </header>
+  <style id="newstyle"></style>
+  <div id="page"></div>
+  <footer>
+    FishBase v25.04 ·
+    <a
+      href="https://huggingface.co/datasets/cboettig/fishbase"
+      target="_blank"
+      rel="noopener"
+      >FishBase.org Team</a
+    >
+    ·
+    <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> ·
+    adapted catalogue<br />
+    2P &nbsp; / &nbsp; Tirupati, Andhra Pradesh &nbsp; · &nbsp; Contains
+    modified Copernicus Sentinel data 2025 &nbsp; · &nbsp; Camera sample from
+    NOAA MOUSS
+  </footer>
+  <dialog id="about">
+    <div class="row">
+      <h1>Field guide</h1>
+      <button onclick="$('about').close()">Close</button>
+    </div>
+    <p>
+      Choose a fish in Species. Each numbered marker represents a connected
+      March water patch. Survey rates measure how often observers saw the
+      selected fish during comparable visits. The illustrated fish are
+      navigation aids.
+    </p>
+    <p>
+      <b>01 &nbsp; Water atlas</b><br />Two Sentinel‑2 L2A crops cover 7.68 ×
+      6.40 km east of Tirupati. Drag to pan, use + to zoom and click to sample.
+      Compare puts February on the left and March on the right.
+    </p>
+    <p>
+      NDWI = (green − NIR) / (green + NIR). Pixels above the cutoff are
+      candidate water. NDVI = (NIR − red) / (NIR + red). Area comparisons use
+      pixels valid on both dates, SCL 4–7. Shadows and turbid water can mislead
+      the mask.
+    </p>
+    <p>
+      <b>02 &nbsp; Fish review</b><br />The grayscale YOLO11 detector marks
+      possible fish in camera images. It cannot determine species. The NOAA
+      training example illustrates the controls. Validate separately on local
+      footage.
+    </p>
+    <p>
+      <b>03 &nbsp; Field log</b><br />Save map samples in this browser. Export
+      GeoJSON before clearing storage. Camera frames only belong to a site if
+      you confirm their location.
+    </p>
+  </dialog>
+  <div id="msg" hidden role="status"></div>
+  <script src="static/data.js"></script>
+  <script src="static/sites.js"></script>
+  <script src="static/catalog.js"></script>
+  <script src="static/explore.js"></script>
+  <script src="static/ui.js"></script>
+</html>
