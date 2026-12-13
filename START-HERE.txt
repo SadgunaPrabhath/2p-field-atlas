@@ -1,0 +1,16 @@
+2P | SUBMISSION GUIDE
+
+1. Extract the whole archive. Open index.html in Chrome for the offline demonstration.
+2. Open 2P-Report.pdf for the research summary and README.md for methodology and sources.
+3. For new image/video uploads and GeoTIFF downloads run Start.bat on Windows with Python 3.11 x64 installed. Internet is required for initial dependencies and detector weights.
+
+Two-minute demonstration
+- Click Rohu, choose India freshwater and search Channa. Select a species and compare the six patch markers.
+- Use Demo data to show a simulated detection rate and interval. Leave demo before entering observations. Do not present these numbers as field data.
+- Select View in atlas, choose Compare and drag the divider. Reset the NDWI cutoff to zero to reproduce the reported values.
+- Open Fish review and adjust the score. The model counts fish per frame. The species catalogue supports manual observations.
+- Save a point from the atlas and export GeoJSON from Field log.
+
+Validation
+Four Python tests passed. Chrome checks covered catalogue totals, filtering, species selection, demo mode, persistence, 375 px layout and the sample detector view.
+Field validation is pending. See README.md for licence terms and limitations.

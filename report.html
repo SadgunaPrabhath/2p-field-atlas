@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#12363b;font:15px/1.53 Arial}section{position:relative;padding:17mm 18mm;height:297mm;page-break-after:always;background:#faf9f1}section:last-child{page-break-after:auto}header,footer{display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:2px;font:12px Consolas;border-bottom:1px solid #9ab5ad;padding-bottom:12px}footer{position:absolute;bottom:13mm;left:18mm;right:18mm;border:none}h1{font:46px/1.06 Georgia;letter-spacing:-1.5px;margin:32px 0 16px}h2{font:25px Georgia;margin:25px 0 5px}p{margin:7px 0 14px}img{width:100%;display:block;margin:22px auto 12px;border-radius:7px}small{font-size:13px}aside{display:flex;justify-content:space-between;margin:22px 0;padding:18px;background:#e3eddd}strong{display:block;font:29px Georgia}a{color:#116756}b{font-weight:600}.cover{background:#0e2e34;color:#faf9f1}.cover header,.cover footer,.cover small{color:#d8fc89}li{margin:9px 0}
+</style>
+<section class="cover"><header>2P / Research project<span>ANVESHANA 2026 · SSIR</span></header>
+<h1>Aquatic monitoring<br>and fish detection</h1>
+<p>Tirupati East, Andhra Pradesh &nbsp; / &nbsp; Sentinel-2 and underwater camera observations</p>
+<img src="screens/species.jpg"><small>FIG. 01 &nbsp; Six candidate survey sites derived from the March water mask.</small>
+<h2>Research question</h2><p>How did visible surface water change across two satellite acquisitions, and how can field observers compare fish detections at the same sites?</p>
+<p><b>Sadguna Prabhath</b> &nbsp; / &nbsp; Research Team Lead<br>Mohan Babu University · Computer Science and Engineering</p><footer>Field Atlas<span>01 / 03</span></footer></section>
+<section><header>2P / Remote sensing<span>Water atlas</span></header>
+<h1>Mapping surface water</h1>
+<p>Two Sentinel-2B Level-2A scenes cover the same 7.68 × 6.40 km grid. The analysis retains 491,364 pixels valid on both dates, equivalent to 4,913.64 hectares.</p>
+<img src="screens/atlas.jpg"><small>FIG. 02 &nbsp; Cyan indicates candidate water above the selected NDWI threshold.</small>
+<aside><div>03 February 2025<strong>246.94 ha</strong></div><div>25 March 2025<strong>215.17 ha</strong></div><div>Difference<strong>−31.77 ha</strong></div></aside>
+<h2>Method and interpretation</h2>
+<p>Python and Rasterio read blue, green, red and near-infrared bands at 10 m. The water index is (green − NIR) / (green + NIR). The vegetation index is (NIR − red) / (NIR + red). At NDWI above zero, candidate water fell from 24,694 to 21,517 pixels. Each pixel contributes 0.01 ha.</p>
+<p>Scene classes 4–7 include unclassified pixels. Shadows, mixed shorelines and turbidity can affect the mask. The difference describes two acquisitions and cannot establish a long-term trend or water volume.</p>
+<small>Contains modified Copernicus Sentinel data 2025. Tile 44PLA, EPSG:32644. Scene IDs and access links are in README.md.</small>
+<footer>Methods and results<span>02 / 03</span></footer></section>
+<section><header>2P / Field observations<span>Species and validation</span></header>
+<h1>From a frame to a survey</h1>
+<p>The camera pipeline converts images to grayscale, pads them to 640 × 640 and runs a pretrained YOLO11 detector through ONNX Runtime. Overlapping boxes are suppressed at IoU 0.45. Video review samples up to one frame per second.</p>
+<img src="screens/fish.jpg" style="width:66%"><small>FIG. 03 &nbsp; The NOAA training example yielded three boxes at a score cutoff of 0.50.</small>
+<h2>What the evidence supports</h2>
+<p>The model detects generic fish. Repeated frames can contain the same animal. No local accuracy or species recognition result is claimed. Four automated tests cover map areas, raster exports, unsupported media and camera processing.</p>
+<p>FishBase supplies 36,132 selectable species. Observers confirm the target species and log detections or non-detections. The app divides positive visits by all targeted visits and displays a 95% Wilson interval. This assumes independent comparable visits. Site occupancy remains unknown without further study.</p>
+<h2>Next validation step</h2>
+<p>Collect local footage and independently label fish boxes. Split by site and recording session, then measure precision, recall and count error. Compare water masks with shorelines delineated independently on the same dates.</p>
+<small>Sources · <a href="https://huggingface.co/datasets/cboettig/fishbase">FishBase.org Team, v25.04, adapted under CC BY-NC 4.0</a> · <a href="https://huggingface.co/akridge/yolo11-fish-detector-grayscale">Akridge detector</a> · <a href="https://huggingface.co/datasets/akridge/MOUSS_fish_imagery_dataset_grayscale_small">NOAA MOUSS imagery</a></small>
+<footer>Evidence and limitations<span>03 / 03</span></footer></section>
+
