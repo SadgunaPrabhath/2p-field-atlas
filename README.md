@@ -1,6 +1,8 @@
 # 2P · Aquatic monitoring and fish detection
 [Open the atlas](https://sadgunaprabhath.github.io/2p-field-atlas/)  ·  [Watch the walkthrough](https://sadgunaprabhath.github.io/2p-field-atlas/2P-Demo.mp4)  ·  [Read the report](2P-Report.pdf)
 
+[QGIS project](2P-QGIS.zip) · [A3 map](2P-Water-Change.pdf)
+
 **Tirupati East, Andhra Pradesh** · Research lead — Sadguna Prabhath · ANVESHANA 2026 (SSIR)
 
 How much of a lake appears to be water on a given date? How many fish are visible in a camera frame from a field visit? This local research application keeps those measurements separate and lets an observer link them by site.
@@ -59,6 +61,20 @@ Windows activation is .venv\Scripts\activate.bat in cmd. The Windows launcher in
 The difference is −31.77 ha within 4,913.64 ha valid on both dates. Each pixel contributes 100 m². This is a two-date spectral comparison. Shadows, shallow water, aquatic plants, mixed shoreline pixels and classification errors can shift the result. Do not infer a long-term trend, water volume, fish abundance or species from these measurements.
 
 Contains modified Copernicus Sentinel data 2025. Input [February](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/P/LA/2025/2/S2B_44PLA_20250203_0_L2A/B03.tif) and [March](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/P/LA/2025/3/S2B_44PLA_20250325_0_L2A/B03.tif) green COGs and sibling bands via Earth Search. The included crops contain B02, B03, B04, B08 and nearest-neighbour SCL in that order. Source reflectance values are already offset-corrected and scaled by 10,000. RGB uses a display stretch. NDWI = (B03 − B08)/(B03 + B08). NDVI = (B08 − B04)/(B08 + B04). Both denominators must be positive. Retain SCL classes 4–7, including unclassified pixels. Inspect uncertain pixels manually. Individual rasters use their own valid extent.
+
+## QGIS field project
+
+[Download the QGIS project](https://github.com/SadgunaPrabhath/2p-field-atlas/raw/refs/heads/main/2P-QGIS.zip) · [View the A3 change map](2P-Water-Change.pdf)
+
+Extract the archive and open FieldGIS/2P-Tirupati.qgz. The portable project contains 15 layers, 10 map themes, an editable GeoPackage with linked site and visit tables, source rasters and an A3 layout. Tested in QGIS 4.2.1. Use FieldGIS/export_visits.py to transfer confirmed survey records into the web atlas.
+
+| Surface water class | Area |
+|---|---:|
+| Detected on both dates | 196.19 ha |
+| February only | 50.75 ha |
+| March only | 18.98 ha |
+
+These polygon totals were checked against classified pixels. The six numbered sites are survey candidates, with no field observations assumed.
 
 ## QGIS workflow
 
