@@ -62,6 +62,14 @@ The difference is −31.77 ha within 4,913.64 ha valid on both dates. Each pixel
 
 Contains modified Copernicus Sentinel data 2025. Input [February](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/P/LA/2025/2/S2B_44PLA_20250203_0_L2A/B03.tif) and [March](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/P/LA/2025/3/S2B_44PLA_20250325_0_L2A/B03.tif) green COGs and sibling bands via Earth Search. The included crops contain B02, B03, B04, B08 and nearest-neighbour SCL in that order. Source reflectance values are already offset-corrected and scaled by 10,000. RGB uses a display stretch. NDWI = (B03 − B08)/(B03 + B08). NDVI = (B08 − B04)/(B08 + B04). Both denominators must be positive. Retain SCL classes 4–7, including unclassified pixels. Inspect uncertain pixels manually. Individual rasters use their own valid extent.
 
+## Estimate fish abundance in QGIS
+
+[Download FishCount2P.zip](https://github.com/SadgunaPrabhath/2p-field-atlas/raw/refs/heads/main/FishCount2P.zip) · [Instructions and assumptions](FishCount-Guide.md)
+
+In QGIS 4.2.1, install the plugin ZIP using Plugins → Manage and Install Plugins → Install from ZIP. Select one water polygon in the March site boundaries layer or another polygon dataset. Open 2P Fish Count from the 2P Field Atlas menu. Supply a measured density range or two surveys with matching individual identities. Store a survey and save the project to recall the result on selection.
+
+No field population counts are included. The fictional example is locked against export and storage. Satellite extent alone cannot establish abundance.
+
 ## QGIS field project
 
 [Download the QGIS project](https://github.com/SadgunaPrabhath/2p-field-atlas/raw/refs/heads/main/2P-QGIS.zip) · [View the A3 change map](2P-Water-Change.pdf)
