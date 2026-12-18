@@ -1,4 +1,22 @@
 # 2P · Aquatic monitoring and fish detection
+
+## Reproduce the water measurements
+
+Research lead Sadguna Prabhath · Collaborator Phanindra Reddy Dhanireddy
+
+Use system Python with QGIS 3.40, GDAL, NumPy, SciPy and Pillow. Run in a fresh checkout because reprocessing replaces derived files.
+
+```sh
+/usr/bin/python3 water_audit.py
+/usr/bin/python3 kalyani.py
+```
+
+Open `research/out/index.html` for Tirupati East. The February 3 and March 25, 2025 scenes yielded 246.94 and 215.17 ha of candidate water at NDWI above zero. Across six settings, the estimated decline ranged from 19.40 to 35.81 ha.
+
+The [Kalyani script](kalyani.py) retrieves separate Sentinel-2 L2A crops from the [public archive](https://registry.opendata.aws/sentinel-2-l2a-cogs/). Load the two largest-patch GeoTIFFs in QGIS. On February 16 and March 8, 2025, the largest connected patch passing both NDWI and MNDWI thresholds measured 89.15 and 87.50 ha. SWIR was sampled at 20 m and repeated to the 10 m grid. These spectral patches have no verified administrative boundaries. Their difference may include classification error. Fish occurrence and abundance require independent observations.
+
+Contains modified Copernicus Sentinel data 2025.
+
 [Open the atlas](https://sadgunaprabhath.github.io/2p-field-atlas/)  ·  [Watch the walkthrough](https://sadgunaprabhath.github.io/2p-field-atlas/2P-Demo.mp4)  ·  [Read the report](2P-Report.pdf)
 
 [QGIS project](2P-QGIS.zip) · [A3 map](2P-Water-Change.pdf)
