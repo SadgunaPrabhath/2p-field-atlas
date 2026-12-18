@@ -30,7 +30,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'research' / 'out'
-OUT.mkdir(exist_ok=True)
+OUT.mkdir(parents=True, exist_ok=True)
 GRID = (333280, 10, 0, 1509780, 0, -10)
 gdal.UseExceptions()
 
